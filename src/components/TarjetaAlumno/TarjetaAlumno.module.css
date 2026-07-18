@@ -1,0 +1,18 @@
+.tarjeta{
+    border:1px solid #ccc;
+    border-radius:8px;
+    padding: 1rem;
+}
+.nombre{
+    font-size:1.2rem;
+    font-weight:600;
+}
+.estadoActivo{
+     color:red;
+     font-weight: 600;
+
+}
+.estadoInactivo{
+    color:green;
+    font-weight: 600;
+}

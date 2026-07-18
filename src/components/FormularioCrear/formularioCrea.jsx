@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { crearAlumno } from '../services/alumnosService';
-import { manejarError } from '../utils/manejarError';
+import { crearAlumno } from '../../services/alumnosService';
+import { manejarError } from '../../utils/manejarError';
  
 const estadoInicial = {
   nombre: '',
@@ -10,7 +10,9 @@ const estadoInicial = {
 };
  
 const validarCampos = (campos) => {
-  const errores = {};
+  const errores = {
+ 
+  };
  
   if (campos.nombre.trim().length < 2) {
     errores.nombre = 'El nombre debe tener al menos 2 caracteres';
@@ -27,6 +29,8 @@ const validarCampos = (campos) => {
   if (campos.seccion === '') {
     errores.seccion = 'Debes seleccionar una seccion';
   }
+ 
+  return errores;
 };
  
 export const FormularioCrear = ({ onGuardado, onCancelar }) => {
@@ -46,11 +50,18 @@ export const FormularioCrear = ({ onGuardado, onCancelar }) => {
   const handleGuardar = async () => {
     const erroresEncontrado = validarCampos(campos);
  
+    if (Object.keys(erroresEncontrado).length > 0) {
+      setErrores(erroresEncontrado)
+ 
+      return;
+    }
+ 
     try {
       await crearAlumno(campos);
       onGuardado();
     } catch (error) {
       console.error('Error al momento de guardar un alumno');
+      manejarError(error);
     }
   };
  
@@ -65,10 +76,10 @@ export const FormularioCrear = ({ onGuardado, onCancelar }) => {
           name='nombre'
           value={campos.nombre}
           onChange={handleChange}
-          placeholder='Ej: Kevin valenzuela'
+          placeholder='Ej: Vic'
         />
  
-        {errores.nombre && <p>{error.nombre}</p>}
+        {errores.nombre && <p>{errores.nombre}</p>}
       </div>
  
       <div>
@@ -81,7 +92,7 @@ export const FormularioCrear = ({ onGuardado, onCancelar }) => {
           placeholder='Ej: Flores'
         />
  
-        {errores.apellido && <p>{error.apellido}</p>}
+        {errores.apellido && <p>{errores.apellido}</p>}
       </div>
  
       <div>
@@ -93,7 +104,7 @@ export const FormularioCrear = ({ onGuardado, onCancelar }) => {
           <option value='9to'>9to</option>
         </select>
  
-        {errores.grado && <p>{error.grado}</p>}
+        {errores.grado && <p>{errores.grado}</p>}
       </div>
  
       <div>
@@ -104,7 +115,7 @@ export const FormularioCrear = ({ onGuardado, onCancelar }) => {
           <option value='B'>B</option>
         </select>
  
-        {errores.seccion && <p>{error.seccion}</p>}
+        {errores.seccion && <p>{errores.seccion}</p>}
       </div>
  
       <div>
