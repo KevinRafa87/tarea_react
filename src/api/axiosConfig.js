@@ -8,7 +8,10 @@ export const api= axios.create({
         'x-api-key': import.meta.env.VITE_API_KEY
      },
 });
-api.interceptors.request.use(() =>{
+api.interceptors.request.use((config) =>{
    const tokenv = localStorage.getItem('token');
-   
+   if(token){
+      mergeConfig.headers.Authorization =`Bearer${token}`;
+   }
+   return config;
 });
